@@ -11,7 +11,7 @@ Réalisation professionnelle n°1 — BTS SIO option SLAM (épreuve E6), BTS bla
 ## Flux de l'application
 
 ```
-[data/inventaire.json] ---> [Parseur et moteur de filtrage JS (script.js)] ---> [Rendu DOM : HTML5 / CSS3]
+[data/inventaire.json] ---> [Parseur et moteur de filtrage JS (script.js)] ---> [Rendu DOM : HTML / CSS]
 ```
 
 ## Structure du projet
