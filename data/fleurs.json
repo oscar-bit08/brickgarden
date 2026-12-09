@@ -1,0 +1,57 @@
+{
+  "fleurs": [
+    {
+      "nom": "Tulipe rouge",
+      "emoji": "🌷",
+      "pieces": [
+        { "id": "B001", "quantite": 3 },
+        { "id": "T001", "quantite": 1 },
+        { "id": "P001", "quantite": 2 }
+      ]
+    },
+    {
+      "nom": "Tournesol",
+      "emoji": "🌻",
+      "pieces": [
+        { "id": "B002", "quantite": 4 },
+        { "id": "T001", "quantite": 2 },
+        { "id": "P001", "quantite": 4 }
+      ]
+    },
+    {
+      "nom": "Rose",
+      "emoji": "🌹",
+      "pieces": [
+        { "id": "B003", "quantite": 4 },
+        { "id": "T001", "quantite": 1 },
+        { "id": "P001", "quantite": 2 }
+      ]
+    },
+    {
+      "nom": "Marguerite",
+      "emoji": "🌼",
+      "pieces": [
+        { "id": "B004", "quantite": 5 },
+        { "id": "B002", "quantite": 1 },
+        { "id": "T001", "quantite": 1 }
+      ]
+    },
+    {
+      "nom": "Lavande en pot",
+      "emoji": "🪻",
+      "pieces": [
+        { "id": "B005", "quantite": 6 },
+        { "id": "T001", "quantite": 1 },
+        { "id": "P002", "quantite": 1 }
+      ]
+    },
+    {
+      "nom": "Plante verte en pot",
+      "emoji": "🪴",
+      "pieces": [
+        { "id": "P001", "quantite": 6 },
+        { "id": "P002", "quantite": 1 }
+      ]
+    }
+  ]
+}
