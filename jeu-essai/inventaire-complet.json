@@ -1,0 +1,12 @@
+{
+  "pieces": [
+    { "id": "B001", "nom": "Brique 2x2", "couleur": "Rouge", "hex": "#d32f2f", "quantite": 20 },
+    { "id": "B002", "nom": "Brique 2x2", "couleur": "Jaune", "hex": "#fbc02d", "quantite": 20 },
+    { "id": "B003", "nom": "Brique 2x2", "couleur": "Rose", "hex": "#f06292", "quantite": 20 },
+    { "id": "B004", "nom": "Brique 1x1 ronde", "couleur": "Blanc", "hex": "#f5f5f5", "quantite": 20 },
+    { "id": "B005", "nom": "Brique 1x1 ronde", "couleur": "Violet", "hex": "#7b1fa2", "quantite": 20 },
+    { "id": "P001", "nom": "Plaque 1x2 (feuille)", "couleur": "Vert", "hex": "#388e3c", "quantite": 20 },
+    { "id": "T001", "nom": "Tige 1x4", "couleur": "Vert", "hex": "#2e7d32", "quantite": 20 },
+    { "id": "P002", "nom": "Plaque 2x2 (pot)", "couleur": "Marron", "hex": "#6d4c41", "quantite": 20 }
+  ]
+}
