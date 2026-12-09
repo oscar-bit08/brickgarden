@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- On indique que la page est en français (utile pour l'accessibilité et le SEO) -->
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères : permet d'afficher les accents correctement -->
+  <meta charset="UTF-8">
+  <!-- Rend la page lisible sur mobile (la largeur suit celle de l'écran) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Titre affiché dans l'onglet du navigateur -->
+  <title>BrickGarden - Inventaire de briques et fleurs réalisables</title>
+  <!-- Courte description de la page -->
+  <meta name="description" content="BrickGarden affiche un inventaire de briques et indique quelles fleurs peuvent être construites avec le stock disponible.">
+  <!-- On relie la feuille de style CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE DE LA PAGE ===== -->
+  <header>
+    <h1>🌱 BrickGarden</h1>
+    <p>Visualise ton stock de briques et découvre les fleurs que tu peux construire.</p>
+  </header>
+
+  <main>
+
+    <!-- ===== ZONE DE STATISTIQUES ===== -->
+    <!-- Les nombres sont remplis par le JavaScript (script.js) -->
+    <section class="stats">
+      <div class="stat">
+        <span id="nb-references">0</span>
+        <p>références de pièces</p>
+      </div>
+      <div class="stat">
+        <span id="nb-pieces">0</span>
+        <p>pièces au total</p>
+      </div>
+      <div class="stat">
+        <span id="nb-fleurs">0</span>
+        <p>fleurs réalisables</p>
+      </div>
+    </section>
+
+    <!-- ===== ZONE DE VÉRIFICATION DU FICHIER JSON ===== -->
+    <!-- Le JavaScript écrit ici si les données sont correctes ou non -->
+    <section id="verification"></section>
+
+    <!-- ===== SECTION INVENTAIRE ===== -->
+    <section>
+      <h2>📦 Inventaire des pièces</h2>
+
+      <!-- Filtre par couleur : la liste des couleurs est ajoutée par le JavaScript -->
+      <label for="filtre-couleur">Filtrer par couleur :</label>
+      <select id="filtre-couleur">
+        <!-- Option par défaut : on affiche toutes les couleurs -->
+        <option value="toutes">Toutes les couleurs</option>
+      </select>
+
+      <!-- Les cartes des pièces seront ajoutées ici par le JavaScript -->
+      <div id="liste-inventaire" class="grille"></div>
+    </section>
+
+    <!-- ===== SECTION FLEURS ===== -->
+    <section>
+      <h2>🌸 Fleurs à construire</h2>
+
+      <!-- Filtre sur les fleurs : toutes, seulement réalisables, ou non réalisables -->
+      <label for="filtre-fleurs">Afficher :</label>
+      <select id="filtre-fleurs">
+        <option value="toutes">Toutes les fleurs</option>
+        <option value="realisables">Seulement les fleurs réalisables</option>
+        <option value="impossibles">Seulement les fleurs impossibles</option>
+      </select>
+
+      <!-- Les cartes des fleurs seront ajoutées ici par le JavaScript -->
+      <div id="liste-fleurs" class="grille"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer>
+    <p>Projet BrickGarden - BTS SIO - Données chargées depuis des fichiers JSON</p>
+  </footer>
+
+  <!-- On charge le JavaScript à la fin, quand tout le HTML est déjà en place -->
+  <script src="script.js"></script>
+</body>
+</html>
