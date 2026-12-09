@@ -1,0 +1,208 @@
+/* =========================================================
+   STYLE DE BRICKGARDEN
+   Feuille de style volontairement simple et commentée.
+   ========================================================= */
+
+/* --- Réglages de base pour toute la page --- */
+body {
+  margin: 0;                         /* On enlève la marge par défaut du navigateur */
+  font-family: Arial, sans-serif;    /* Police simple et lisible */
+  background-color: #f1f8e9;         /* Fond vert très clair (thème "jardin") */
+  color: #263238;                    /* Texte gris foncé, plus doux que le noir */
+}
+
+/* --- En-tête --- */
+header {
+  background-color: #2e7d32;         /* Vert foncé */
+  color: white;                      /* Texte blanc sur fond vert */
+  text-align: center;                /* Texte centré */
+  padding: 20px;                     /* Espace intérieur */
+}
+
+header h1 {
+  margin: 0;                         /* Pas d'espace au-dessus du titre */
+  font-size: 44px;                   /* Titre principal bien plus grand que le reste */
+}
+
+/* --- Contenu principal --- */
+main {
+  max-width: 1000px;                 /* Largeur maximale pour rester lisible sur grand écran */
+  margin: 0 auto;                    /* "auto" à gauche et à droite = contenu centré */
+  padding: 20px;
+}
+
+section {
+  margin-bottom: 40px;               /* Espace entre chaque section */
+}
+
+/* --- Listes déroulantes (filtres) --- */
+select {
+  padding: 6px;
+  margin: 10px 0 20px 0;             /* haut droite bas gauche */
+  font-size: 16px;
+}
+
+/* --- Bloc des statistiques --- */
+.stats {
+  display: flex;                     /* Les 3 blocs sont côte à côte */
+  gap: 20px;                         /* Espace entre les blocs */
+  flex-wrap: wrap;                   /* Sur petit écran, ils passent à la ligne */
+}
+
+.stat {
+  flex: 1;                           /* Chaque bloc prend la même largeur */
+  min-width: 150px;
+  background-color: white;
+  border-radius: 10px;               /* Coins arrondis */
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  /* Petite ombre légère */
+}
+
+.stat span {
+  font-size: 32px;                   /* Le nombre est écrit en gros */
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.stat p {
+  margin: 5px 0 0 0;
+}
+
+/* --- Message de vérification du JSON --- */
+.message-ok {
+  background-color: #c8e6c9;         /* Vert clair = tout va bien */
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.message-erreur {
+  background-color: #ffcdd2;         /* Rouge clair = il y a un problème */
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* --- Grille de cartes (utilisée pour les pièces ET les fleurs) --- */
+.grille {
+  display: grid;
+  /* Autant de colonnes que possible, chacune d'au moins 200px de large */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.carte {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.carte h3 {
+  margin: 10px 0 5px 0;
+}
+
+.carte p {
+  margin: 4px 0;
+}
+
+/* =========================================================
+   DESSIN D'UNE BRIQUE EN "3D" AVEC DU CSS
+   Une brique = un rectangle coloré + 2 petits plots (cercles) dessus.
+   La perspective et la rotation donnent un effet 3D.
+   ========================================================= */
+
+/* Zone qui contient la brique : elle crée la perspective (effet de profondeur) */
+.scene {
+  perspective: 400px;                /* Plus le nombre est petit, plus l'effet 3D est fort */
+  height: 90px;
+  display: flex;
+  justify-content: center;           /* Brique centrée horizontalement */
+  align-items: center;               /* Brique centrée verticalement */
+}
+
+/* La brique elle-même (la couleur est donnée directement par le JavaScript) */
+.brique {
+  width: 100px;
+  height: 45px;
+  border-radius: 4px;
+  position: relative;                /* Permet de placer les plots par rapport à la brique */
+  transform: rotateX(30deg) rotateZ(-10deg);       /* On penche la brique pour l'effet 3D */
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);         /* Ombre en dessous = épaisseur de la brique */
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Un plot (le petit cylindre sur le dessus de la brique) */
+.plot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;                /* 50% = un cercle */
+  position: absolute;                /* Positionné à l'intérieur de la brique */
+  top: 11px;
+  background-color: rgba(255, 255, 255, 0.35);     /* Blanc transparent = reflet */
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);         /* Ombre = hauteur du plot */
+}
+
+/* Position du premier et du deuxième plot */
+.plot-gauche {
+  left: 18px;
+}
+
+.plot-droite {
+  right: 18px;
+}
+
+/* Quand une pièce est en rupture de stock, on la grise */
+.rupture {
+  opacity: 0.5;
+}
+
+/* --- Cartes des fleurs --- */
+.emoji {
+  font-size: 50px;                   /* Le dessin de la fleur, en grand */
+}
+
+/* Bordure verte si la fleur est réalisable */
+.realisable {
+  border: 3px solid #43a047;
+}
+
+/* Bordure rouge si la fleur n'est pas réalisable */
+.impossible {
+  border: 3px solid #e53935;
+}
+
+/* Petites étiquettes "Réalisable" / "Pièces manquantes" */
+.etiquette-ok {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.etiquette-non {
+  color: #c62828;
+  font-weight: bold;
+}
+
+/* État d'une pièce dans la recette : disponible (vert) ou manquant (rouge) */
+.etat-ok {
+  color: #2e7d32;
+}
+
+.etat-non {
+  color: #c62828;
+}
+
+/* Liste des pièces nécessaires dans une carte fleur */
+.carte ul {
+  text-align: left;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+/* --- Pied de page --- */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #c5e1a5;
+  font-size: 14px;
+}
