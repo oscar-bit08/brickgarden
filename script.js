@@ -53,12 +53,11 @@ async function chargerDonnees() {
     // Si on arrive ici, le chargement a échoué.
     // Cas le plus fréquent : la page a été ouverte en double-cliquant sur
     // index.html (adresse "file://"). Le navigateur bloque alors fetch().
-    // Il faut passer par un petit serveur (Live Server, ou Vercel en ligne).
+    // Il faut passer par un petit serveur (par exemple Live Server).
     const zone = document.getElementById("verification");
     zone.innerHTML =
       '<p class="message-erreur">❌ Impossible de charger les fichiers JSON. ' +
-      "Ouvre le site avec un serveur (extension Live Server de VS Code) " +
-      "ou via le lien Vercel.</p>";
+      "Ouvre le site avec un serveur (extension Live Server de VS Code).</p>";
     // On affiche aussi l'erreur technique dans la console (F12)
     console.error(erreur);
   }
