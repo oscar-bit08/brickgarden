@@ -30,7 +30,11 @@ async function chargerDonnees() {
   // "try" : on essaie d'exécuter le code.
   // Si une erreur arrive, on passe directement dans le "catch" plus bas.
   try {
-    // On demande le fichier inventaire.json au serveur
+    // On demande le fichier inventaire.json au serveur.
+    // "fetch" télécharge un fichier (comme le navigateur télécharge une page).
+    // Elle ne renvoie pas le contenu tout de suite, mais une réponse "à venir" (une Promise).
+    // "await" met la fonction en pause jusqu'à l'arrivée de cette réponse, puis continue
+    // avec le résultat. Le reste de la page ne se fige pas. (await ne marche que dans une fonction "async")
     const reponseInventaire = await fetch("data/inventaire.json");
     // On transforme le texte reçu en objet JavaScript
     const donneesInventaire = await reponseInventaire.json();
@@ -173,6 +177,8 @@ function remplirFiltreCouleurs() {
       const option = document.createElement("option");
       option.value = couleur;
       option.textContent = couleur;
+      // "appendChild" accroche l'option (créée en mémoire, donc invisible) à la fin
+      // de la liste déroulante : c'est à ce moment qu'elle apparaît dans la page
       select.appendChild(option);
     }
   }

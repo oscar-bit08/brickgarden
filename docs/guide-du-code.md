@@ -79,33 +79,33 @@ Idée centrale : **le JavaScript ne dessine rien lui-même**. Il construit du te
 | Fonctionnalité | Fonction | Lignes |
 |---|---|---|
 | Variables qui contiennent les données chargées | `inventaire`, `fleurs` (variables globales) | 17 et 20 |
-| Lecture des deux fichiers JSON avec `fetch` | `chargerDonnees()` | 29-64 |
-| Message d'erreur si le chargement échoue (ex : `file://`) | bloc `catch` de `chargerDonnees()` | 52-63 |
-| Vérification : id manquant | `verifierInventaire()` | 80-83 |
-| Vérification : couleur manquante | `verifierInventaire()` | 85-88 |
-| Vérification : quantité négative ou non numérique | `verifierInventaire()` | 90-93 |
-| Vérification : une fleur utilise une pièce inconnue | `verifierInventaire()` | 96-105 |
-| Calcul du total de pièces (détection du stock vide) | `verifierInventaire()` | 107-113 |
-| Alerte « le stock est vide » | `verifierInventaire()`, branche `total === 0` | 118-122 |
-| Message vert « Fichier JSON vérifié » | `verifierInventaire()`, branche sans erreur | 123-126 |
-| Liste rouge des problèmes trouvés | `verifierInventaire()`, dernière branche | 127-135 |
-| Retrouver une pièce à partir de son id | `trouverPiece(id)` | 144-151 |
-| Remplir le filtre de couleurs (sans doublon) | `remplirFiltreCouleurs()` | 159-179 |
-| Afficher les cartes des pièces | `afficherInventaire()` | 182-239 |
-| Appliquer le filtre de couleur | `afficherInventaire()` | 184 et 201-204 |
-| Griser une pièce en rupture (quantité 0) | `afficherInventaire()` | 206-210 |
-| Message « Aucune pièce à afficher. » | `afficherInventaire()` | 228-231 |
-| Statistiques « références » et « pièces au total » | `afficherInventaire()` | 236-238 |
-| Calculer les pièces manquantes d'une fleur | `calculerPiecesManquantes(fleur)` | 248-272 |
-| Afficher les cartes des fleurs | `afficherFleurs()` | 275-359 |
-| Décider si une fleur est réalisable | `afficherFleurs()` | 287-294 |
-| Appliquer le filtre « réalisables / impossibles » | `afficherFleurs()` | 296-302 |
-| Ligne « ✅ disponible » ou « ❌ manquant (il en manque N) » | `afficherFleurs()` | 321-345 |
-| Cas d'une référence inconnue : « (référence inconnue) » | `afficherFleurs()` | 329 |
-| Message « Aucune fleur ne correspond à ce filtre. » | `afficherFleurs()` | 350-353 |
-| Statistique « fleurs réalisables » (ex : 4 / 6) | `afficherFleurs()` | 357-358 |
-| Réaction aux changements de filtre | `addEventListener("change", ...)` | 367-368 |
-| Démarrage du programme | appel `chargerDonnees()` | 374 |
+| Lecture des deux fichiers JSON avec `fetch` | `chargerDonnees()` | 29-68 |
+| Message d'erreur si le chargement échoue (ex : `file://`) | bloc `catch` de `chargerDonnees()` | 56-67 |
+| Vérification : id manquant | `verifierInventaire()` | 84-87 |
+| Vérification : couleur manquante | `verifierInventaire()` | 89-92 |
+| Vérification : quantité négative ou non numérique | `verifierInventaire()` | 94-97 |
+| Vérification : une fleur utilise une pièce inconnue | `verifierInventaire()` | 100-109 |
+| Calcul du total de pièces (détection du stock vide) | `verifierInventaire()` | 111-117 |
+| Alerte « le stock est vide » | `verifierInventaire()`, branche `total === 0` | 122-126 |
+| Message vert « Fichier JSON vérifié » | `verifierInventaire()`, branche sans erreur | 127-130 |
+| Liste rouge des problèmes trouvés | `verifierInventaire()`, dernière branche | 131-139 |
+| Retrouver une pièce à partir de son id | `trouverPiece(id)` | 148-155 |
+| Remplir le filtre de couleurs (sans doublon) | `remplirFiltreCouleurs()` | 163-185 |
+| Afficher les cartes des pièces | `afficherInventaire()` | 188-245 |
+| Appliquer le filtre de couleur | `afficherInventaire()` | 190 et 207-210 |
+| Griser une pièce en rupture (quantité 0) | `afficherInventaire()` | 212-216 |
+| Message « Aucune pièce à afficher. » | `afficherInventaire()` | 234-237 |
+| Statistiques « références » et « pièces au total » | `afficherInventaire()` | 242-244 |
+| Calculer les pièces manquantes d'une fleur | `calculerPiecesManquantes(fleur)` | 254-278 |
+| Afficher les cartes des fleurs | `afficherFleurs()` | 281-365 |
+| Décider si une fleur est réalisable | `afficherFleurs()` | 293-300 |
+| Appliquer le filtre « réalisables / impossibles » | `afficherFleurs()` | 302-308 |
+| Ligne « ✅ disponible » ou « ❌ manquant (il en manque N) » | `afficherFleurs()` | 327-351 |
+| Cas d'une référence inconnue : « (référence inconnue) » | `afficherFleurs()` | 335 |
+| Message « Aucune fleur ne correspond à ce filtre. » | `afficherFleurs()` | 356-359 |
+| Statistique « fleurs réalisables » (ex : 4 / 6) | `afficherFleurs()` | 363-364 |
+| Réaction aux changements de filtre | `addEventListener("change", ...)` | 373-374 |
+| Démarrage du programme | appel `chargerDonnees()` | 380 |
 
 ### 4.2 Dans `index.html`
 
@@ -164,7 +164,7 @@ le navigateur place autant de colonnes de 200 px minimum que la largeur le perme
 | `id` | Référence unique de la pièce (B = brique, P = plaque, T = tige) | toutes les fonctions (`trouverPiece`) |
 | `nom` | Nom affiché sur la carte | `afficherInventaire()` |
 | `couleur` | Texte de la couleur, utilisé pour le filtre | `remplirFiltreCouleurs()`, `afficherInventaire()` |
-| `hex` | Code couleur CSS pour dessiner la brique | `afficherInventaire()` (ligne 216) |
+| `hex` | Code couleur CSS pour dessiner la brique | `afficherInventaire()` (ligne 222) |
 | `quantite` | Nombre de pièces en stock | calculs de stock et de fleurs |
 
 ### 5.2 `data/fleurs.json`
@@ -200,13 +200,13 @@ Résultat affiché : **4 / 6** fleurs réalisables, 52 pièces au total, 8 réf�
 
 | Situation | Comportement | Où c'est géré |
 |---|---|---|
-| Stock vide (`{"pieces": []}` ou toutes quantités à 0) | Alerte rouge, aucune erreur dans la console | `verifierInventaire()` 118-122 |
-| Clé `pieces` absente du JSON | Remplacée par un tableau vide (`\|\| []`) | `chargerDonnees()` 40 et 45 |
-| Quantité négative ou texte | Message « quantité invalide » | `verifierInventaire()` 91-93 |
-| Champ `id` ou `couleur` manquant | Message d'erreur dans la liste rouge | `verifierInventaire()` 81-88 |
-| Fleur qui référence une pièce inexistante | Erreur dans la liste + « (référence inconnue) » | `verifierInventaire()` 97-105 et `afficherFleurs()` 329 |
-| Filtre sans résultat | Message « Aucune ... à afficher » | `afficherInventaire()` 229 et `afficherFleurs()` 351 |
-| Page ouverte en double-clic (`file://`) | Message expliquant d'utiliser un serveur | `chargerDonnees()` 52-63 |
+| Stock vide (`{"pieces": []}` ou toutes quantités à 0) | Alerte rouge, aucune erreur dans la console | `verifierInventaire()` 122-126 |
+| Clé `pieces` absente du JSON | Remplacée par un tableau vide (`\|\| []`) | `chargerDonnees()` 44 et 49 |
+| Quantité négative ou texte | Message « quantité invalide » | `verifierInventaire()` 95-97 |
+| Champ `id` ou `couleur` manquant | Message d'erreur dans la liste rouge | `verifierInventaire()` 85-92 |
+| Fleur qui référence une pièce inexistante | Erreur dans la liste + « (référence inconnue) » | `verifierInventaire()` 101-109 et `afficherFleurs()` 335 |
+| Filtre sans résultat | Message « Aucune ... à afficher » | `afficherInventaire()` 235 et `afficherFleurs()` 357 |
+| Page ouverte en double-clic (`file://`) | Message expliquant d'utiliser un serveur | `chargerDonnees()` 56-67 |
 
 ---
 
@@ -218,13 +218,13 @@ Rien à changer dans le code : la carte, le filtre de couleur et les statistique
 **Ajouter une nouvelle fleur** : ajouter un bloc dans `data/fleurs.json` avec les `id` des pièces utilisées.
 Elle apparaît automatiquement, et son état (réalisable ou non) est calculé.
 
-**Changer une règle de vérification** : modifier `verifierInventaire()` (script.js, lignes 72-136).
+**Changer une règle de vérification** : modifier `verifierInventaire()` (script.js, lignes 76-140).
 Pour une nouvelle règle, ajouter un `if` qui fait `erreurs.push("message")`.
 
 **Changer l'aspect d'une carte de pièce** : modifier le texte construit dans `afficherInventaire()`
-(lignes 212-225) et les styles `.carte`, `.brique`, `.plot` dans `style.css`.
+(lignes 218-231) et les styles `.carte`, `.brique`, `.plot` dans `style.css`.
 
-**Tester un autre inventaire** : remplacer temporairement le chemin dans `chargerDonnees()` (ligne 34)
+**Tester un autre inventaire** : remplacer temporairement le chemin dans `chargerDonnees()` (ligne 38)
 par `jeu-essai/inventaire-complet.json` ou `jeu-essai/inventaire-vide.json`, puis recharger la page.
 Remets `data/inventaire.json` ensuite.
 
